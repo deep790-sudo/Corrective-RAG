@@ -1,0 +1,10 @@
+# Environment
+.venv
+.env
+
+# Dependencies and Build folders
+index/
+__pycache__/
+
+# Others
+notes
