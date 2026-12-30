@@ -1,15 +1,20 @@
-from tools.search_tool import web_search_tool
 from langchain_core.documents import Document
+from tools.search_tool import web_search_tool
 
 
 def web_search(state):
-    question = state["question"]
-    documents = state["documents"]
+    search_query = state.get("search_query", state["question"])
+    documents = list(state.get("documents", []))
+
     try:
-        web_results = str(web_search_tool().run(question))
-    except Exception as e:
-        web_results = f"Web search failed or timed out ({e})."
-        
-    web_results = Document(page_content=web_results, metadata={"source": "Web Search"})
-    documents.append(web_results)
-    return {"documents": documents, "question": question}
+        docs = web_search_tool().invoke({"query": search_query})
+        if docs:
+            web_results = Document(
+                page_content=docs,
+                metadata={"source": "Web Search"},
+            )
+            documents.append(web_results)
+    except Exception:
+        return {"documents": documents}
+
+    return {"documents": documents}

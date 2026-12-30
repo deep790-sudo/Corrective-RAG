@@ -1,6 +1,6 @@
 from langgraph.graph import END, StateGraph
 from typing_extensions import TypedDict
-from typing import List
+from typing import List, Any
 from nodes.transform_node import transform_query
 from nodes.retrieve_node import retrieve
 from nodes.search_node import web_search
@@ -12,7 +12,8 @@ from nodes.decision_node import decide_to_generate
 def workflow_compiler():
     class GraphState(TypedDict):
         question: str
-        generation: str
+        search_query: str
+        generation: Any
         web_search: str
         documents: List[str]
 
